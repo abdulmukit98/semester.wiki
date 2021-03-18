@@ -164,3 +164,54 @@ and lines. Then print the number of characters, number of lines and the number o
 
 
 
+### Problem-6
+List out all C-like comments (both single line and multiline comments) from a text file.  <br>
+
+
+    %option noyywrap
+    %{
+	    #include<stdio.h>
+
+    %}
+
+    line [a-zA-Z0-9 ]+
+
+    multiline [a-zA-Z0-9 \n\t]+
+
+
+    %%
+
+    "//"{line}"\n"  {printf("Single Line  comment: %s\n", yytext); }
+
+    "/*"{multiline}"*/"   {printf("Block Comment found: %s\n", yytext);}
+
+    .  ;
+
+    %%
+    int main()
+    {
+	
+	    // File 
+	    FILE *myfile = fopen("E:\\Desktop\\Compiler Lab\\a.file", "r");
+	
+	    if(!myfile)
+	    {
+		    printf("I cant locate a file\n");	
+	    }
+
+	    else
+	    {
+		    printf("File Found\n");
+		    yyin = myfile;
+
+		    yylex();
+
+		    fclose(myfile);
+	    }
+
+
+	    getchar();
+	    return 0;
+    }
+
+
