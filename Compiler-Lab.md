@@ -47,11 +47,15 @@
      {digit}+   {printf("This is an integer number: %d\n", atoi(yytext));}
      {digit}+"."{digit}+   {printf("Floating point number: %s\n",yytext);}
 
+     {letter_}({letter_}|{digit})*   {printf("Valid Identifier: %s\n", yytext);}
+
+ 
 ### user subroutine 
   
      int main()
      { 
 	     yylex();
 
+             getchar();
 	     return 0;
      }
