@@ -92,3 +92,37 @@ characters and count number of uppercase and lowercase characters. <br>
 	    getchar();
 	    return 0;
     }
+
+
+### Problem-4
+In this assignment, your job is to program a simple lexical analyzer which recognizes decimal and
+hexadecimal numbers.   <br>
+
+    %option noyywrap
+    %{
+	    #include<stdio.h>
+	    int countUpper = 0;
+	    int countLower = 0;	
+    %}
+
+    decimal [0-9]
+    hexa   [0-9ABCDEFabcdef]
+
+    %%
+
+    {decimal}+ {printf("Decimal: %s\n", yytext);}
+    {hexa}+   {printf("Hexa-Decimal: %s\n", yytext);}
+    .   {printf("Not a valid token: %s\n", yytext);}
+
+    %%
+    int main()
+    {
+	    yylex();
+	
+
+	    getchar();
+	    return 0;
+    }
+
+
+
