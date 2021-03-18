@@ -58,3 +58,37 @@ Operators, Relational Operators, and Logical Operators. <br>
     }
 
 
+
+### Problem3
+In this assignment, your job is to program a simple lexical analyzer which recognizes all special
+characters and count number of uppercase and lowercase characters. <br>
+
+    %option noyywrap
+    %{
+	    #include<stdio.h>
+	    int countUpper = 0;
+	    int countLower = 0;	
+    %}
+
+    special "~"|"`"|"@"|"#"|"$"|"("|")"|"_"|"{"|"}"|"["|"]"|";"|":"|"'"|","|"."|"?"
+    upper [A-Z]
+    lower [a-z]
+
+    %%
+
+    {special} {printf("Special Character: %s\n", yytext);}
+    {upper} {countUpper++;}
+    {lower} {countLower++;}
+    . {printf("not a valid token: %s\n", yytext);}
+
+    %%
+    int main()
+    {
+	yylex();
+	
+	printf("Total UpperCase: %d\n", countUpper);
+	printf("Total LowerCase: %d\n", countLower);
+
+	getchar();
+	return 0;
+    }
