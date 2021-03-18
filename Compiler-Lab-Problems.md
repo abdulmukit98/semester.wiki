@@ -125,3 +125,42 @@ hexadecimal numbers.   <br>
 
 
 
+### Problem-5
+In this assignment, your job is to program a simple lexical analyzer which recognizes characters, words
+and lines. Then print the number of characters, number of lines and the number of words in the input.  <br>
+
+    %option noyywrap
+    %{
+	    #include<stdio.h>
+	    int noCharacter = 0;
+	    int noWord = 0;
+	    int noLine = 0;
+    %}
+
+    character [a-zA-Z]
+    word [a-zA-Z]+ 
+    line [\n]+
+
+
+
+    %%
+
+    {character} {noCharacter++;}	
+    {word} {noWord++; noCharacter = noCharacter + yyleng;}
+    {line} {noLine++;}
+
+    %%
+    int main()
+    {
+	    yylex();
+	
+	    printf("Characters: %d\n", noCharacter);
+	    printf("Word: %d\n", noWord);
+	    printf("Line: %d\n", noLine);	
+		
+	    getchar();
+	    return 0;
+    }
+
+
+
