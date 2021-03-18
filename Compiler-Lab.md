@@ -1,6 +1,6 @@
 ### Structure
 
-     defination
+     definition
      %%
      transition rules
      %% 
