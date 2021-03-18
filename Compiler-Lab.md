@@ -31,3 +31,10 @@
 		printf("finish reading a.file \n");
 
 	}
+
+### defination
+  
+     digit [0-9]+
+     letter_ [a-zA-Z_]
+     keyword "if"|"else"|"then"|"main"|"return"|"while"
+     relop "<"|">"|"<="|">="|"=="
