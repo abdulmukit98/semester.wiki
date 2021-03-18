@@ -56,6 +56,6 @@
      { 
 	     yylex();
 
-             getchar();
+	     getchar();
 	     return 0;
      }
