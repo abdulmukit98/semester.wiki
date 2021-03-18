@@ -28,3 +28,33 @@ keywords (int, float, if, then, else, for, printf, switch, case, return) and int
     }
 
 
+### Problem2
+In this assignment, your job is to program a simple lexical analyzer which recognizes all Arithmetic
+Operators, Relational Operators, and Logical Operators. <br>
+
+    %option noyywrap
+    %{
+	    #include<stdio.h>
+    %}
+
+    arithmetic "+"|"-"|"*"|"/"|"%"
+    relational "<"|">"|"<="|">="|"=="|"!="
+    logical "&&"|"||"|"!"|"^"
+
+    %%
+
+    {arithmetic} {printf("Arithmetic: %s\n", yytext);}
+    {relational} {printf("Relational: %s\n", yytext);}
+    {logical}    {printf("Logical: %s\n", yytext);}
+    .  {printf("Not a valid token: %s\n", yytext);}
+
+    %%
+    int main()
+    {
+	    yylex();
+
+	    getchar();
+	    return 0;
+    }
+
+
