@@ -84,11 +84,11 @@ characters and count number of uppercase and lowercase characters. <br>
     %%
     int main()
     {
-	yylex();
+	    yylex();
 	
-	printf("Total UpperCase: %d\n", countUpper);
-	printf("Total LowerCase: %d\n", countLower);
+	    printf("Total UpperCase: %d\n", countUpper);
+	    printf("Total LowerCase: %d\n", countLower);
 
-	getchar();
-	return 0;
+	    getchar();
+	    return 0;
     }
