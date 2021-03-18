@@ -49,6 +49,9 @@
 
      {letter_}({letter_}|{digit})*   {printf("Valid Identifier: %s\n", yytext);}
 
+     //any character except newline
+     . {printf("this is not a valid token: %s\n",yytext);}
+
  
 ### user subroutine 
   
