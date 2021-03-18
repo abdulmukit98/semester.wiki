@@ -47,7 +47,7 @@
      {digit}+   {printf("This is an integer number: %d\n", atoi(yytext));}
      {digit}+"."{digit}+   {printf("Floating point number: %s\n",yytext);}
 
-     {letter_}({letter_}|{digit})*   {printf("Valid Identifier: %s\n", yytext);}
+     {letter_}({letter_}|{digit})*   {printf("Valid Identifier: %s, length of lexeme %d\n", yytext, yyleng);}
 
      //any character except newline except listed above rule
      . {printf("this is not a valid token: %s\n",yytext);}
