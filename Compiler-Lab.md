@@ -43,7 +43,9 @@
 
      {keyword} {printf("This is a valid keyword: %s\n",yytext);}
      {relop} {printf("Relational operator found: %s\n",yytext);}
-
+     
+     {digit}+   {printf("This is an integer number: %d\n", atoi(yytext));}
+     {digit}+"."{digit}+   {printf("Floating point number: %s\n",yytext);}
 
 ### user subroutine 
   
