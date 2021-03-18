@@ -32,9 +32,24 @@
 
 	}
 
-### defination
+### definition
   
      digit [0-9]+
      letter_ [a-zA-Z_]
      keyword "if"|"else"|"then"|"main"|"return"|"while"
      relop "<"|">"|"<="|">="|"=="
+
+### transition rules
+
+     {keyword} {printf("This is a valid keyword: %s\n",yytext);}
+     {relop} {printf("Relational operator found: %s\n",yytext);}
+
+
+### user subroutine 
+  
+     int main()
+     { 
+	     yylex();
+	
+       	     return 0;
+     }
