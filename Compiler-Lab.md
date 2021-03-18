@@ -9,7 +9,7 @@
 
 ### file
 
-     printf("Going to input from a.file");
+        printf("Going to input from a.file");
 	
 	//open a file handel to a particular file
 	FILE *myfile = fopen("E:\\Desktop\\Compiler Lab\\a.file", "r");
