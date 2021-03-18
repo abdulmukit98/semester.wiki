@@ -49,7 +49,7 @@
 
      {letter_}({letter_}|{digit})*   {printf("Valid Identifier: %s\n", yytext);}
 
-     //any character except newline
+     //any character except newline except listed above rule
      . {printf("this is not a valid token: %s\n",yytext);}
 
  
