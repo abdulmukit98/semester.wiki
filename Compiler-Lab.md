@@ -62,3 +62,29 @@
 	     getchar();
 	     return 0;
      }
+
+### functions
+
+     %option noyywrap
+     %{
+	     #include<stdio.h>
+	     void updateSymbolTable();
+
+     %}
+
+     %%
+
+     %%
+
+     int main()
+     {
+	     yylex();
+	
+
+	     getchar();
+	     return 0;
+     }
+     void updateSymbolTable()
+     {
+	     printf("Updating the symbol table");	
+     }
