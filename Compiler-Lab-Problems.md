@@ -101,8 +101,7 @@ hexadecimal numbers.   <br>
     %option noyywrap
     %{
 	    #include<stdio.h>
-	    int countUpper = 0;
-	    int countLower = 0;	
+
     %}
 
     decimal [0-9]
