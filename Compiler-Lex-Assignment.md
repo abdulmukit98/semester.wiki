@@ -38,3 +38,117 @@ add bonus point.
     Others: , ; ( ) { } % “ “
 
 
+
+### Code
+
+    %option noyywrap
+    %{
+	    #include<stdio.h>
+	    #include<iostream>
+	    #include<iterator>
+	    #include<set>
+	    using namespace std;
+	
+	    set<string>::iterator it;
+	    set<string> keyword;
+	    set<string> identifier;
+	    set<string> numeric;
+	    set<string> mop;
+	    set<string> lop;
+	    set<string> ot;
+
+    %}
+
+    keyword "int"|"float"|"double"|"if"|"then"|"else"|"for"|"do"|"while"|"printf"|"scanf"
+    letter_ [a-zA-Z_]
+    digit [0-9]
+
+    mathop "+"|"-"|"*"|"/"|"%"|"++"
+    logicop ">"|"<"|">="|"<="|"=="|"!="|"&&"|"||"|"!"
+
+    other "("|")"|"{"|"}"|"$"|"@"|";"|"\""|":"|"?"|"."|","
+
+    delim [ \t\n]
+    ws {delim}+
+
+
+    %%
+    {ws} ;
+    {keyword} {keyword.insert(yytext);}
+    {letter_}({letter_}|{digit})* {identifier.insert(yytext);}
+    {digit}+ {numeric.insert(yytext);}
+    {digit}+"."{digit}+ {numeric.insert(yytext);}
+    {mathop}   {mop.insert(yytext);}
+    {logicop}  {lop.insert(yytext);}
+    {other}    {ot.insert(yytext);}
+    . ;
+
+    %%
+    int main()
+    {
+	
+	    // File 
+	    FILE *myfile = fopen("E:\\Desktop\\Compiler Lab\\a.file", "r");
+	
+	    if(!myfile)
+	    {
+		    printf("I cant locate a file\n");	
+	    }
+
+	    else
+	    {
+		    printf("File Found\n");
+		    yyin = myfile;
+
+		    yylex();
+
+		    fclose(myfile);
+	    }
+	
+
+	    ///////////////////////////////////////////////
+	    printf("Keyword: ");
+	    for(it = keyword.begin(); it != keyword.end(); it++)
+	    {
+		    cout<<*it<<", ";
+	    }
+	    cout<<endl;
+	    ////////////////////////////////////////////////
+	    printf("Identifier: ");
+	    for(it = identifier.begin(); it != identifier.end(); it++)
+	    {
+		    cout<<*it<<", ";
+	    }
+	    cout<<endl;
+	    ////////////////////////////////////////////////
+	    printf("Math Operators: ");
+	    for(it = mop.begin(); it != mop.end(); it++)
+	    {
+		    cout<<*it<<", ";
+	    }
+	    cout<<endl;
+	    /////////////////////////////////////////////////
+	    printf("Logical Operators: ");
+	    for(it = lop.begin(); it != lop.end(); it++)
+	    {
+		    cout<<*it<<", ";
+	    }
+	    cout<<endl;
+	    /////////////////////////////////////////////////
+	    printf("Numerical Values: ");
+	    for(it = numeric.begin(); it != numeric.end(); it++)
+	    {
+		    cout<<*it<<", ";
+	    }
+	    cout<<endl;
+	    /////////////////////////////////////////////////
+	    printf("Others: ");
+	    for(it = ot.begin(); it != ot.end(); it++)
+	    {
+		    cout<<*it<<", ";
+	    }
+	    cout<<endl;
+
+	    getchar();
+	    return 0;
+    }
