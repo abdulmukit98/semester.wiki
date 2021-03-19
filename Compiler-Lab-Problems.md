@@ -16,7 +16,7 @@ keywords (int, float, if, then, else, for, printf, switch, case, return) and int
     {keyword}  {printf("Keyword found: %s\n",yytext);}
     {digit}+   {printf("Integer found: %d\n", atoi(yytext));}
     {digit}+"."{digit}+   {printf("Floating point number: %s\n", yytext);}
-    .   {printf("Not a valid token: %s\n", yytext)}
+    .   {printf("Not a valid token: %s\n", yytext);}
 
     %%
     int main()    
